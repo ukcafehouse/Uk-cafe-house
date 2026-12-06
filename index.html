@@ -168,7 +168,44 @@ input{background:#0e1811;color:var(--ink);border:1.5px solid var(--ln)}
 .ad-card input,.ad-card select{width:100%;box-sizing:border-box;margin-top:4px}
 #pb{padding-bottom:110px}#pb h3.ao-h{margin:22px 0 8px}
 .pxlogo{height:42px;width:auto;vertical-align:middle;margin-right:10px}
-</style></head>
+</style><style id="ui2">
+:root{--g1:#17372C;--g2:#263D32;--g3:#1f4437;--ln:#34554a;--or:#E8622A;--cr:#F4EBDD;--mu:#b9ad98}
+#geo{display:none!important}
+.adm{background:var(--g1)!important;color:var(--cr)!important;font-family:Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+.adm h1,.adm h2{font-family:Georgia,"Playfair Display",serif;letter-spacing:.2px}
+.adm .ad-h{background:var(--g2)!important;border-bottom:1px solid var(--ln);box-shadow:none!important;padding:8px 14px!important;min-height:0!important}
+.adm .ad-h h1{font-size:18px!important;margin:0!important;display:flex;align-items:center;gap:8px}
+.adm .ad-h small{font-size:10px!important;letter-spacing:2px;color:var(--mu)!important}
+.adm .ad-h .pxlogo,.pxlogo{height:30px;margin:0}
+.adm .ad-h button,.adm .ad-h a{background:transparent!important;border:1px solid var(--ln)!important;color:var(--cr)!important;border-radius:8px!important;padding:6px 10px!important;font-size:12px!important;box-shadow:none!important}
+.adm .a,.adm button.a{background:var(--or)!important;color:#fff!important;border:0!important;border-radius:9px!important;box-shadow:none!important;font-weight:600;min-height:38px}
+.adm .o,.adm button.o{background:transparent!important;color:var(--cr)!important;border:1px solid #4d7164!important;border-radius:9px!important;box-shadow:none!important;min-height:36px}
+.adm .pxi,.adm .ad-card,.adm .ao-c,.adm .row.card{background:var(--g3)!important;border:1px solid var(--ln)!important;border-radius:12px!important;box-shadow:none!important}
+.adm .ao-s>div{background:var(--g3)!important;border:1px solid var(--ln)!important;border-radius:12px!important;box-shadow:none!important}
+.adm .ao-s b{color:var(--cr)!important}.adm .ao-s span{opacity:.8}
+.adm .note,.adm small{color:var(--mu)!important}
+.adm input,.adm select,.adm textarea{background:var(--g2)!important;color:var(--cr)!important;border:1px solid var(--ln)!important;border-radius:9px!important;padding:10px!important;font-size:14px}
+.adm .pxc button{background:var(--g2);color:var(--cr);border:1px solid var(--ln);border-radius:20px;padding:7px 14px;font-size:13px}
+.adm .pxc button.on{background:var(--or);border-color:var(--or);color:#fff}
+.adm .ao-h{font-family:Inter,system-ui,sans-serif!important;font-size:13px!important;letter-spacing:1.4px;text-transform:uppercase;color:var(--mu)!important;margin:20px 0 8px!important}
+.ad-n{background:var(--g2)!important;border-top:1px solid var(--ln)!important;box-shadow:none!important}
+.ad-n button{background:transparent!important;color:var(--mu)!important;border:0!important;box-shadow:none!important;display:flex;flex-direction:column;align-items:center;gap:3px;font-size:11px!important;padding:8px 2px!important;min-height:52px!important;border-radius:0!important}
+.ad-n button b{display:block;line-height:0}
+.ad-n button.on{color:var(--or)!important;box-shadow:inset 0 2px 0 var(--or)!important}
+.pxt{background:var(--g3)!important;border:1px solid var(--ln)!important;border-radius:12px!important;color:var(--cr)!important;padding:14px 4px!important}
+.pxt b{line-height:0;color:var(--or)}
+.pxt.on{border-color:var(--or)!important}
+@media(min-width:900px){
+ .ad-n{position:fixed!important;top:52px;left:0;bottom:0;right:auto!important;width:208px;flex-direction:column;justify-content:flex-start;gap:2px;padding:12px 10px!important;border-top:0!important;border-right:1px solid var(--ln)}
+ .ad-n button{flex:none!important;flex-direction:row;justify-content:flex-start;gap:12px;min-height:44px!important;padding:0 14px!important;font-size:14px!important;border-radius:9px!important;text-align:left;width:100%}
+ .ad-n button.on{background:rgba(232,98,42,.14)!important;box-shadow:none!important}
+ .adm>*:not(.ad-n){margin-left:208px}
+ .adm .ad-h{margin-left:0!important}
+ #pb,.adm .ad-c{max-width:980px;padding-bottom:30px}
+ #pb{padding-bottom:30px}
+}
+</style>
+</head>
 
 <body>
 <div id="app"></div>
@@ -456,7 +493,7 @@ function tTab(){
  const base=location.href.split("#")[0],n=S.get("tables",12);tokUn&&tokUn();
  $("#body").innerHTML=`<div id="geo"></div><h3 style="margin:10px 0">Table QR codes</h3><div class="row np"><label style="flex:1">Number of tables<input id="tn" type="number" min="1" max="60" value="${n}"></label><button id="pr">Print QR sheet</button></div><div class="qr" id="qr"><p class="note">Loading codes…</p></div><div class="row np"><button class="o" id="rot">Make new codes</button></div><p class="note np">Each QR has a secret code, so only people who scan a table QR can order. If someone misuses a link, tap "Make new codes" and reprint. Old QRs stop working.</p>`;
  const draw=d=>{const q=$("#qr");if(!q)return;q.innerHTML="";for(let i=1;i<=n;i++){const u=base+"#t"+i+"-"+d[i];q.insertAdjacentHTML("beforeend",`<div class="card"><b>Table ${i}</b><div></div><span class="note">#t${i}</span></div>`);try{new QRCode(q.lastChild.children[1],{text:u,width:110,height:110})}catch(e){q.lastChild.children[1].textContent=u}}};
- geoPanel();tokUn=onSnapshot(doc(db,"config","tables"),s=>{const d=s.exists()?s.data():{};let miss=false;for(let i=1;i<=n;i++)if(!d[i]){d[i]=rnd();miss=true}if(miss)setDoc(doc(db,"config","tables"),d,{merge:true});else draw(d)},e=>{const q=$("#qr");if(q)q.innerHTML='<p class="note">Could not load codes. Check that the Firestore rules are updated.</p>'});
+ tokUn=onSnapshot(doc(db,"config","tables"),s=>{const d=s.exists()?s.data():{};let miss=false;for(let i=1;i<=n;i++)if(!d[i]){d[i]=rnd();miss=true}if(miss)setDoc(doc(db,"config","tables"),d,{merge:true});else draw(d)},e=>{const q=$("#qr");if(q)q.innerHTML='<p class="note">Could not load codes. Check that the Firestore rules are updated.</p>'});
  $("#tn").onchange=e=>{S.set("tables",Math.max(1,Math.min(60,+e.target.value||12)));tTab()};$("#pr").onclick=()=>print();
  $("#rot").onclick=()=>{if(!confirm("Make new codes? Old QR codes stop working and must be reprinted."))return;const d={};for(let i=1;i<=60;i++)d[i]=rnd();setDoc(doc(db,"config","tables"),d)}}
 const FIND=n=>ALL.find(a=>a.n===n),UPG={"Plain Tawa Roti":"Butter Tawa Roti","Tandoori Roti":"Tandoori Butter Roti"};
@@ -479,7 +516,7 @@ function detail(i){const x0=ALL[i],pa=prs(x0),pz=x0.ci===11;let v=0,q=1,up=false
 let CAFE=null,NOTE="";
 const hav=(a,b,c,d)=>{const R=6371e3,r=x=>x*Math.PI/180,x=r(c-a),y=r(d-b),h=Math.sin(x/2)**2+Math.cos(r(a))*Math.cos(r(c))*Math.sin(y/2)**2;return 2*R*Math.asin(Math.sqrt(h))};
 const note2=(i,t,p)=>{const d=sheet(`<div class="ok"><div style="font-size:56px">${i}</div><h2>${t}</h2><p>${p}</p><br><button id="z">OK</button></div>`);d.addEventListener("click",e=>{if(e.target.id==="z")d.remove()})};
-async function verifyHere(){
+async function verifyHere(){return 0;
  if(Date.now()-S.get("scan",0)>3*36e5){note2("📷","Scan the table QR again","For safety, your table scan lasts 3 hours. Please scan the QR code on your table to order.");return null}
  if(!CAFE){try{const s=await getDoc(doc(db,"config","cafe"));if(s.exists())CAFE=s.data()}catch(e){}}
  if(!CAFE||CAFE.on===false||!CAFE.lat)return -1;
@@ -629,6 +666,8 @@ function pos(){if(!authed||ROLE==="none")return admin();if(ROLE==="kitchen")PX.s
   if(ROLE==="owner")onSnapshot(collection(db,"staff"),s=>{PX.staff=s.docs.map(d=>({...d.data(),_id:d.id}));if(PX.sc==="set")stfUI()},e=>console.error(e))}
  posR=pxr;pxr(true)}
 
+const ICN={"🪑": "<rect x=\"3\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"3\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"14\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/><rect x=\"3\" y=\"14\" width=\"7\" height=\"7\" rx=\"1\"/>", "➕": "<circle cx=\"12\" cy=\"12\" r=\"10\"/><path d=\"M8 12h8M12 8v8\"/>", "👨‍🍳": "<path d=\"M17 21a1 1 0 0 0 1-1v-5.35c0-.457.316-.844.727-1.041a4 4 0 0 0-2.134-7.589 5 5 0 0 0-9.186 0 4 4 0 0 0-2.134 7.588c.411.198.727.585.727 1.041V20a1 1 0 0 0 1 1Z\"/><path d=\"M6 17h12\"/>", "🧾": "<path d=\"M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z\"/><path d=\"M16 8h-6a2 2 0 1 0 0 4h4a2 2 0 1 1 0 4H8M12 17.5v-11\"/>", "🍽️": "<path d=\"M3 2v7c0 1.1.9 2 2 2h4a2 2 0 0 0 2-2V2M7 2v20M21 15V2a5 5 0 0 0-5 5v6c0 1.1.9 2 2 2h3Zm0 0v7\"/>", "💸": "<path d=\"M19 7V4a1 1 0 0 0-1-1H5a2 2 0 0 0 0 4h15a1 1 0 0 1 1 1v4h-3a2 2 0 0 0 0 4h3a1 1 0 0 0 1-1v-2a1 1 0 0 0-1-1\"/><path d=\"M3 5v14a2 2 0 0 0 2 2h15a1 1 0 0 0 1-1v-4\"/>", "💵": "<rect x=\"2\" y=\"6\" width=\"20\" height=\"12\" rx=\"2\"/><circle cx=\"12\" cy=\"12\" r=\"2\"/><path d=\"M6 12h.01M18 12h.01\"/>", "📦": "<path d=\"M11 21.73a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16V8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73z\"/><path d=\"M12 22V12M3.3 7 12 12l8.7-5\"/>", "🎁": "<rect x=\"3\" y=\"8\" width=\"18\" height=\"4\" rx=\"1\"/><path d=\"M12 8v13M19 12v7a2 2 0 0 1-2 2H7a2 2 0 0 1-2-2v-7M7.5 8a2.5 2.5 0 0 1 0-5C11 3 12 8 12 8s1-5 4.5-5a2.5 2.5 0 0 1 0 5\"/>", "⚙️": "<path d=\"M21 4h-7M10 4H3M21 12h-9M8 12H3M21 20h-5M12 20H3M14 2v4M8 10v4M16 18v4\"/>", "👥": "<path d=\"M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2\"/><circle cx=\"9\" cy=\"7\" r=\"4\"/><path d=\"M22 21v-2a4 4 0 0 0-3-3.87M16 3.13a4 4 0 0 1 0 7.75\"/>", "⋯": "<circle cx=\"12\" cy=\"12\" r=\"1\"/><circle cx=\"19\" cy=\"12\" r=\"1\"/><circle cx=\"5\" cy=\"12\" r=\"1\"/>"};
+new MutationObserver(()=>document.querySelectorAll(".ad-n b,.pxt b").forEach(b=>{const k=b.textContent.trim();if(ICN[k])b.innerHTML=`<svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round">${ICN[k]}</svg>`})).observe(document.body,{childList:true,subtree:true});
 let ROLE="owner";
 ALL.forEach(x=>x.p0=x.p.slice());
 function applyMenu(d){const ov=(d&&d.ov)||{};ALL.forEach(x=>{const o=ov[x.n]||{};x.off=!!o.off;x.p=o.p&&o.p.length===x.p0.length?o.p.map(Number):x.p0.slice()})}
