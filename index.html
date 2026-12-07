@@ -494,6 +494,12 @@ body.cust .ba:disabled{opacity:.35}
 .bkc{display:flex;align-items:center;justify-content:space-between;gap:10px;max-width:520px;margin:0 auto 8px}
 .bkc b{font-variant-numeric:tabular-nums}
 .bkc button:disabled{opacity:.35}
+.mh+.se{margin-top:4px!important}
+.bkst:before{content:"";grid-area:1/1;margin:7px -8px -7px 8px;border-radius:6px 16px 16px 6px;background:#dccda8;box-shadow:4px 3px 0 #c9b98f,8px 6px 0 #b9a97f}
+.pg2:after{content:"";position:absolute;inset:0;border-radius:inherit;pointer-events:none;opacity:0;background:linear-gradient(90deg,rgba(40,20,0,.35),transparent 45%)}
+.pg2.out:after,.pg2.in:after{opacity:1}
+.pgi{min-height:min(620px,calc(100vh - 330px))}
+.toc li{align-items:center}
 </style>
 <style id="anim">
 @keyframes up{from{transform:translateY(14px);opacity:0}}
@@ -644,13 +650,14 @@ function vHome(){const lst=S.get("last",[]);return`<div class="hh">${art}<div cl
  <button class="o rp" data-sp="1">🎲 Surprise me with something new</button></div></div>`}
 let BKP=0;
 function bkPages(){const pg=[{t:"toc"}];MENU.forEach((c,ci)=>{const ix=ALL.map((x,i)=>[x,i]).filter(([x])=>x.ci===ci);for(let k=0;k<ix.length;k+=7)pg.push({t:"cat",ci,ix:ix.slice(k,k+7),k:k/7,n:Math.ceil(ix.length/7)})});return pg}
+const chL=c=>{const p=c.n.split(":"),t=p[0].trim();return p[1]&&MENU.filter(m=>m.n.split(":")[0].trim()===t).length>1?t+" · "+p[1].trim():t};
 const bkFirst=P=>{const f={};P.forEach((q,i)=>{if(q.t==="cat"&&f[q.ci]===undefined)f[q.ci]=i});return f};
 function bkPg(P,p){const g=P[p];
- if(g.t==="toc"){const f=bkFirst(P);return`<div class="pgi"><small>UK Cafe House</small><h2>Our Menu</h2><p class="bs">Pure vegetarian · tap a chapter or turn the page</p><ol class="toc">${MENU.map((c,ci)=>`<li data-bk="${f[ci]}"><span>${esc(c.n.split(":")[0])}</span><em></em><b>${f[ci]+1}</b></li>`).join("")}</ol><footer>— 1 —</footer></div>`}
+ if(g.t==="toc"){const f=bkFirst(P);return`<div class="pgi"><small>UK Cafe House</small><h2>Our Menu</h2><p class="bs">Pure vegetarian · tap a chapter or turn the page</p><ol class="toc">${MENU.map((c,ci)=>`<li data-bk="${f[ci]}"><span>${esc(chL(c))}</span><em></em><b>${f[ci]+1}</b></li>`).join("")}</ol><footer>— 1 —</footer></div>`}
  const c=MENU[g.ci],pts=c.n.split(":"),lab=g.ix.some(([x])=>x.p.length>1)?c.l.join(" / "):"";
  return`<div class="pgi"><small>${E[g.ci]} ${g.n>1?"Page "+(g.k+1)+" of "+g.n:"Chapter"}</small><h2>${esc(pts[0])}</h2>${pts[1]?`<p class="bs">${esc(pts[1].trim())}</p>`:""}${lab?`<p class="bs">Prices: ${esc(lab)}</p>`:""}<div class="bis">${g.ix.map(([x,i])=>`<div class="bi"><div class="bn" data-open="${i}">${vg}<span>${esc(short(x.n))}</span><em></em></div><div class="bp">${x.off?"Sold out":x.p.map(v=>"₹"+v).join(" / ")}</div><button class="ba" data-add="${i}" ${x.off?"disabled":""} aria-label="Add">+</button></div>`).join("")}</div><footer>— ${p+1} —</footer></div>`}
 function vMenu(){const P=bkPages(),f=bkFirst(P);
- return`<div class="mh"><h1 class="sc2">Menu</h1><span>📖</span></div>${sbar()}<div id="cont" class="pd"><div id="bk"><div class="cp"><button class="chp" data-bk="0" data-ci="-1">Contents</button>${MENU.map((c,ci)=>`<button class="chp" data-bk="${f[ci]}" data-ci="${ci}">${esc(c.n.split(":")[0])}</button>`).join("")}</div><div class="bkw"><div class="bkst" id="bkst"></div></div><div class="bkc"><button class="o" id="bkp">‹ Prev</button><b id="bki"></b><button class="o" id="bkn">Next ›</button></div><p class="note" style="text-align:center">Swipe or tap the arrows to turn pages · tap + to add</p></div></div>`}
+ return`<div class="mh"><h1 class="sc2">Menu</h1><span>📖</span></div>${sbar()}<div id="cont" class="pd"><div id="bk"><div class="cp"><button class="chp" data-bk="0" data-ci="-1">Contents</button>${MENU.map((c,ci)=>`<button class="chp" data-bk="${f[ci]}" data-ci="${ci}">${esc(chL(c))}</button>`).join("")}</div><div class="bkw"><div class="bkst" id="bkst"></div></div><div class="bkc"><button class="o" id="bkp">‹ Prev</button><b id="bki"></b><button class="o" id="bkn">Next ›</button></div><p class="note" style="text-align:center">Swipe or tap the arrows to turn pages · tap + to add</p></div></div>`}
 function bkInit(){const box=$("#bk");if(!box)return;const P=bkPages(),st=$("#bkst");let busy=0;BKP=Math.max(0,Math.min(BKP,P.length-1));
  const upd=()=>{$("#bki").textContent=(BKP+1)+" / "+P.length;$("#bkp").disabled=BKP===0;$("#bkn").disabled=BKP===P.length-1;const ci=P[BKP].t==="cat"?P[BKP].ci:-1;box.querySelectorAll(".chp").forEach(b=>{const on=+b.dataset.ci===ci;b.classList.toggle("on",on);if(on&&b.scrollIntoView)try{b.parentElement.scrollTo({left:b.offsetLeft-20,behavior:"smooth"})}catch(e){}})};
  st.innerHTML=`<div class="pg2">${bkPg(P,BKP)}</div>`;upd();
