@@ -1,0 +1,254 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>CASE FILE 015 — Confidential</title>
+<meta name="claude:search" content="A dramatic Hinglish mobile detective game called Case File 015. Players have five chances to solve three food clues (riddle, momo count, bill maths) to identify 15 fictional food offenders, then discover they are one themselves and enter a lucky draw. Styled like a leaked confidential file with caution tape.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#efe6d0;--card:#faf4e4;--ink:#1d1a14;--mut:#6b6250;--red:#b3261e;--line:#cdbf9f;--btn:#1d1a14;--btnt:#faf4e4;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media(prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#14120e;--card:#1e1b15;--ink:#f1e9d6;--mut:#a39a85;--red:#ff6b5e;--line:#3a3529;--btn:#f1e9d6;--btnt:#14120e}}
+:root[data-theme="dark"]{--bg:#14120e;--card:#1e1b15;--ink:#f1e9d6;--mut:#a39a85;--red:#ff6b5e;--line:#3a3529;--btn:#f1e9d6;--btnt:#14120e}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.5 Georgia,"Times New Roman",serif;background-image:repeating-linear-gradient(0deg,transparent 0 31px,rgba(128,110,70,.12) 31px 32px)}
+.wrap{max-width:560px;margin:0 auto;padding:16px}
+.tape{height:14px;background:repeating-linear-gradient(45deg,#f2c200 0 14px,#1d1a14 14px 28px);border-radius:2px;margin:6px 0}
+.stamp{display:inline-block;border:3px solid var(--red);color:var(--red);font:700 13px/1 "Courier New",monospace;letter-spacing:2px;padding:6px 10px;transform:rotate(-3deg);margin:8px 0;animation:pop .5s}
+h1{font:800 28px/1.1 "Courier New",monospace;margin:4px 0 8px;letter-spacing:1px}
+.mono{font-family:"Courier New",monospace}
+.mut{color:var(--mut);font-size:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:6px;padding:16px;margin:14px 0;box-shadow:3px 3px 0 var(--line);animation:fade .5s}
+.tag{font:700 12px "Courier New",monospace;letter-spacing:2px;color:var(--red)}
+.bar{height:6px;background:var(--line);border-radius:3px;margin:12px 0}
+.bar i{display:block;height:100%;background:var(--red);border-radius:3px;width:0;transition:width .5s}
+input{width:100%;font:18px "Courier New",monospace;padding:12px;border:2px solid var(--line);border-radius:6px;background:var(--bg);color:var(--ink);margin:8px 0}
+button{font:700 16px "Courier New",monospace;background:var(--btn);color:var(--btnt);border:0;border-radius:6px;padding:13px 18px;width:100%;cursor:pointer}
+button.ghost{background:transparent;color:var(--mut);border:1px dashed var(--line);margin-top:8px;font-weight:400;font-size:14px}
+button.sm{width:auto;padding:6px 10px;font-size:12px;margin:4px 4px 0 0}
+.grid{font-size:30px;line-height:1.35;letter-spacing:4px;text-align:center}
+.msg{min-height:22px;font:700 14px "Courier New",monospace;color:var(--red)}
+.ev li{margin:4px 0;font:14px "Courier New",monospace}
+.red{background:var(--ink);color:var(--ink);border-radius:2px;padding:0 4px}
+.big{font:800 36px/1.1 "Courier New",monospace;color:var(--red);text-align:center;margin:8px 0;animation:slam .6s}
+.lives{font:700 14px "Courier New",monospace;letter-spacing:1px}
+.hide{display:none!important}
+.shake{animation:shake .4s}
+.brand{background:#17372C;color:#F4EBDD;border-color:#E8622A}
+.brand .tag{color:#E8622A}.brand h2{color:#F4EBDD}.brand .mut{color:#cdbfa8}
+#ov{position:fixed;inset:0;background:rgba(10,8,5,.88);display:flex;align-items:center;justify-content:center;padding:20px;z-index:20}
+.ovc{background:var(--card);border:2px solid var(--red);border-radius:8px;padding:22px;max-width:420px;text-align:center;animation:pop .4s}
+.vstamp{font:800 22px "Courier New",monospace;color:#1f8f4e;border:4px solid #1f8f4e;display:inline-block;padding:6px 12px;transform:rotate(-4deg);margin-bottom:12px;animation:slam .5s}
+.sus p{font:700 18px "Courier New",monospace;margin:14px 0;animation:fade .5s}
+.row{border-top:1px solid var(--line);padding:8px 0;font:14px "Courier New",monospace}
+.conf{position:fixed;top:-40px;font-size:26px;z-index:30;animation:fall 3.2s linear forwards;pointer-events:none}
+@keyframes fade{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+@keyframes pop{0%{transform:scale(.6);opacity:0}70%{transform:scale(1.08)}100%{transform:scale(1);opacity:1}}
+@keyframes slam{0%{transform:scale(2.4);opacity:0}60%{transform:scale(.95);opacity:1}100%{transform:scale(1)}}
+@keyframes shake{0%,100%{transform:none}20%,60%{transform:translateX(-8px)}40%,80%{transform:translateX(8px)}}
+@keyframes fall{to{transform:translateY(110vh) rotate(540deg)}}
+</style>
+</head>
+<body>
+<div class="wrap">
+<div class="tape"></div>
+<div class="stamp">🔒 CONFIDENTIAL · LEAKED</div>
+<h1>🕵️ CASE FILE 015</h1>
+<p class="mut mono">STATUS: 15 FOOD OFFENDERS ABHI BHI FARAR</p>
+
+<div id="intro" class="card">
+<p>Sonia Vihar mein 15 log khule ghoom rahe hain. Ye log dusron ki plate se fries uda lete hain, “bas ek bite” bolke aadhi plate saaf kar dete hain aur aakhri momo bina poochhe kha jaate hain. Inke naam: <span class="red">XXXXXXXX</span>.</p>
+<p><b>Aapka kaam:</b> evidence dekho, 3 clue solve karo aur offender ko pakdo. Aapke paas sirf <b>5 chances</b> hain. Soch samajh ke jawab dena, detective! 🔍</p>
+<p class="mono"><b>🗓️ Public lucky draw: 31 December, shaam 4 baje.</b></p>
+<p class="mut">Pehle apna naam aur number daalo taaki aapko register kiya ja sake. Number sirf draw ki jaankari ke liye use hoga.</p>
+<input id="nm" placeholder="Aapka naam" autocomplete="name">
+<input id="ph" placeholder="Mobile number" inputmode="tel" autocomplete="tel">
+<div class="msg" id="emsg"></div>
+<button id="start">CASE FILE KHOLO 🗂️</button>
+</div>
+
+<div id="game" class="hide">
+<div class="bar"><i id="prog"></i></div>
+<div class="card" id="qcard">
+<div class="tag" id="tag"></div>
+<div class="lives" id="lives"></div>
+<h2 id="title" style="margin:6px 0 10px"></h2>
+<div id="body"></div>
+<input id="ans" autocomplete="off" autocapitalize="off" placeholder="Apna jawab likho">
+<div class="msg" id="msg"></div>
+<button id="go">EVIDENCE JAMA KARO 📂</button>
+<button class="ghost" id="hint">Hint chahiye?</button>
+</div>
+<div class="card"><div class="tag">MILA HUA EVIDENCE</div><ul class="ev" id="ev"></ul></div>
+</div>
+
+<div id="sus" class="card sus hide"></div>
+
+<div id="out" class="card hide" style="text-align:center">
+<div class="stamp">CASE SEALED</div>
+<h2>Saare chance khatam! 🕯️</h2>
+<p>Aapka yogdan bekar nahi gaya, detective. Aapne is case ko ek kadam aage badhaya, aur har bada detective kabhi na kabhi plate gira deta hai. 🍽️</p>
+<p>Good news: aap <b>registered</b> ho. Aap phir bhi event mein aa sakte ho. Agar 15 se kam log case solve karte hain, toh bache hue passes sabke liye public draw mein khule honge. Kya pata, kismat ki chit aapke naam ho! 🍀</p>
+<p class="mono"><b>Event: 31 December, shaam 4 baje, UK Cafe House, Main Market.</b></p>
+</div>
+
+<div id="reveal" class="hide">
+<div class="card" style="text-align:center">
+<div class="mono" style="font-weight:700;letter-spacing:2px">CASE CLOSED.<br>SUSPECT PAKDA GAYA. 🚨</div>
+<div class="big">WO AAP HO!</div>
+<p>Aap khane ke shaukeen ho aur aapne bhi ye sab “food crimes” kiye hain. Badhai ho, aap 15 Food Offenders mein se ek ho! 🎉</p>
+<p class="mono" style="font-size:20px;font-weight:700">Aapki entry: <span id="code"></span></p>
+<p class="mut">Screenshot le lo. Draw ke din ye code dikhana hoga.</p>
+</div>
+<div class="card brand">
+<div class="tag">YE MYSTERY BANAYA HAI</div>
+<h2 style="margin:6px 0">UK Cafe House ne ☕</h2>
+<p class="mut" style="margin-top:-4px">Taste That Hits Different</p>
+<p>Main Market, 1st Pusta, Sonia Vihar</p>
+<p>Aap public <b>FIRST 15 LUCKY DRAW</b> mein invited ho. Sabke saamne apni chit khud nikaalo. Jeeto exclusive First 15 pass (2–5 PM: 25% off, 5–7 PM: 15% off, 7–10 PM: 10% off, 15 January 2027 tak valid) ya ghar le jao ek free cold drink.</p>
+<p class="mono"><b>Draw: 31 December, shaam 4 baje, UK Cafe House, Main Market. Time par aana!</b></p>
+<p class="mut">Entry bilkul free hai. Kuch kharidna zaroori nahi.</p>
+</div>
+</div>
+
+<div id="admin" class="card hide">
+<div class="tag">ADMIN · CASE 015 REGISTER</div>
+<div id="alogin">
+<input id="ae" placeholder="Admin email" autocomplete="username">
+<input id="ap" type="password" placeholder="Password" autocomplete="current-password">
+<button id="al">LOGIN</button>
+</div>
+<div class="msg" id="amsg"></div>
+<div id="alist" class="hide">
+<p id="asum" class="mono"></p>
+<div id="asrc" class="mono mut" style="white-space:pre-line"></div>
+<button class="sm" id="acopy">📋 Copy CSV</button><button class="sm" id="aref">🔄 Refresh</button>
+<div id="rows"></div>
+</div>
+</div>
+<div class="tape"></div>
+</div>
+
+<div id="ov" class="hide"><div class="ovc"><div class="vstamp">✔ EVIDENCE VERIFIED</div><p id="ovt"></p><button id="ovb">AAGE BADHO 👉</button></div></div>
+
+<script>
+// Paste your Firebase web config here (same one as your cafe website) to save entries when this page is hosted on your own site.
+var FIREBASE_CONFIG={apiKey:"AIzaSyCbVg3weWhGPN9tFZ9tAR9dqoJMjhOUwps",authDomain:"uk-cafe-house.firebaseapp.com",projectId:"uk-cafe-house",storageBucket:"uk-cafe-house.firebasestorage.app",messagingSenderId:"686742058809",appId:"1:686742058809:web:d60f7f361bd08946975ae8"};
+var LIVES=5;
+var SRC=(new URLSearchParams(location.search).get("src")||"direct").toLowerCase().replace(/[^a-z0-9_-]/g,"").slice(0,20)||"direct";
+var grid=["🍟🍕🥟🍟🍕🍟","🍕🥟🍟🍕🥟🍕","🍟🍕🍟🥟🍟🍕","🥟🍟🍕🍟🍕🥟","🍕🍟🥟🍕🍟🍟"];
+var momos=(grid.join("").match(/🥟/g)||[]).length;
+var each=(momos*10+80)/3;
+var stages=[
+{t:"PAHELI",h:"Pehle gawah ka note",b:"<p>“Andar se khali, bahar se gol. Khatte-meethe paani mein dubo ke khate hain. Ek khane se kabhi mann nahi bharta. Bataiye, main kaun?”</p>",a:["golgappa","gol gappa","golgappe","gol gappe","pani puri","panipuri","puchka","phuchka"],hint:"Delhi ka sabse famous street snack. Paani wala.",ev:"Gawah 1: golgappe ke thele ke paas dekha gaya",ok:"Golgappe wale ne bhi muh khol diya! Case mein pehli daraar mil gayi, detective. 🕵️"},
+{t:"VISUAL CLUE",h:"CCTV ki plate",b:"<p>CCTV mein ek plate dikhi. Is plate mein kitne 🥟 momos hain?</p><div class='grid'>"+grid.join("<br>")+"</div>",a:[String(momos)],hint:"Ek ek line mein gino, phir sab jod do.",ev:"Plate mein "+momos+" momos the",ok:"Itne saare momos?! Koi akela insaan itne nahi kha sakta... ya kha sakta hai? 🥟 Suspects ki list chhoti ho rahi hai!"},
+{t:"HISAAB-KITAAB",h:"Bill ka chakkar",b:"<p>4 dost cafe gaye. Unhone CCTV wali plate ke saare momos (₹10 ka ek) aur 1 fries (₹80) order ki. Aman ne bola “mujhe bhook nahi hai” aur ek paisa nahi diya. Baaki 3 dost ne poora bill barabar baanta. Har ek ne kitne ₹ diye?</p>",a:[String(each)],hint:"Momos ki sankhya clue 2 se lo. Total bill nikalo, phir 3 se bhaag do.",ev:"Har dost ne ₹"+each+" diye",ok:"Bill ka raaz khul gaya! Aman ki “bhook nahi hai” wali acting pakdi gayi. 🎭 Bas ek aakhri jhatka baaki hai..."}
+];
+var wrong=["Hmm... ye jawab suspect ke bayan se match nahi karta. 🤔","Galat track! Suspect hansta hua nikal gaya. 😏","Evidence ne aapko pehchanne se mana kar diya. 🧐","Arre arre! Case file ne aapko dekh ke bhawein uchhaal li. 🤨"];
+var $=function(x){return document.getElementById(x)};
+var i=0,lives=LIVES,code="",st="play",me={n:"",p:""},fdb=null,fauth=null,fbOk=false,after=null;
+function ls(k,v){try{if(v===undefined)return JSON.parse(localStorage.getItem(k)||"null");localStorage.setItem(k,JSON.stringify(v))}catch(e){return null}}
+function persist(){ls("c15",{n:me.n,p:me.p,code:code,i:i,lives:lives,st:st})}
+function showOnly(id){["intro","game","sus","out","reveal","admin"].forEach(function(x){$(x).className=x==="reveal"?"hide":(x==="game"?"hide":"card hide")});
+ if(id==="game"||id==="reveal")$(id).className="";else{$(id).className="card"+(id==="out"?"":(id==="sus"?" sus":""))+(id==="out"?"":"");if(id==="out")$(id).style.textAlign="center"}}
+function loadFB(cb){
+ if(!FIREBASE_CONFIG)return cb(false);
+ var u=["app","firestore","auth"].map(function(x){return "https://www.gstatic.com/firebasejs/10.14.1/firebase-"+x+"-compat.js"});
+ (function nx(k){
+  if(k>=u.length){try{if(!firebase.apps.length)firebase.initializeApp(FIREBASE_CONFIG);fdb=firebase.firestore();fauth=firebase.auth();cb(true)}catch(e){cb(false)}return}
+  var s=document.createElement("script");s.src=u[k];s.onload=function(){nx(k+1)};s.onerror=function(){cb(false)};document.head.appendChild(s);
+ })(0);
+}
+function logScan(){if(ls("c15s"))return;ls("c15s",1);fdb.collection("case015_scans").add({src:SRC,created:firebase.firestore.FieldValue.serverTimestamp()}).catch(function(){})}
+loadFB(function(ok){fbOk=ok;if(ok&&location.hash!=="#admin")logScan()});
+function register(cb){
+ if(!fbOk)return cb("ok");
+ fdb.collection("case015_entries").doc(me.p).set({name:me.n,phone:me.p,code:code,src:SRC,status:"playing",created:firebase.firestore.FieldValue.serverTimestamp()})
+ .then(function(){cb("ok")}).catch(function(e){cb(e&&e.code==="permission-denied"?"exists":"err")});
+}
+function setStatus(s){if(fbOk)fdb.collection("case015_entries").doc(me.p).update({status:s}).catch(function(){})}
+function hearts(){$("lives").textContent="CHANCES: "+"🔍".repeat(lives)+"✖️".repeat(LIVES-lives)}
+function show(){
+ var s=stages[i];$("tag").textContent="CLUE "+(i+1)+" / "+stages.length+" · "+s.t;
+ $("title").textContent=s.h;$("body").innerHTML=s.b;$("ans").value="";$("msg").textContent="";
+ $("prog").style.width=(i/stages.length*100)+"%";$("hint").textContent="Hint chahiye?";$("hint").dataset.on="";hearts();
+}
+function begin(){
+ showOnly("game");$("ev").innerHTML="";
+ for(var k=0;k<i;k++){var li=document.createElement("li");li.textContent="✔ "+stages[k].ev;$("ev").appendChild(li)}
+ show();
+}
+$("start").onclick=function(){
+ var n=$("nm").value.trim(),p=$("ph").value.replace(/\D/g,"").slice(-10);
+ if(n.length<2||p.length<10){$("emsg").textContent="Naam aur 10 digit ka mobile number daalo.";return}
+ var sv=ls("c15");
+ if(sv&&sv.p===p){me={n:n,p:p};code=sv.code;i=sv.i;lives=sv.lives;st=sv.st;
+  if(st==="out")return out(true);if(st==="done")return reveal(true);return begin()}
+ me={n:n,p:p};code="F15-"+Math.floor(1000+Math.random()*9000);i=0;lives=LIVES;st="play";
+ $("emsg").textContent="Case file khul rahi hai... 🗂️";
+ register(function(r){
+  if(r==="exists"){$("emsg").textContent="Ye number pehle se registered hai! Aap pehle hi case khol chuke ho. Event mein milte hain. 🙌";return}
+  if(r==="err"){$("emsg").textContent="Network ki dikkat aayi. Dobara try karo.";return}
+  persist();begin();
+ });
+};
+function overlay(txt,fn){$("ovt").textContent=txt;after=fn;$("ov").className="";}
+$("ovb").onclick=function(){$("ov").className="hide";var f=after;after=null;if(f)f()};
+$("go").onclick=function(){
+ var v=$("ans").value.toLowerCase().replace(/₹/g,"").replace(/^rs\s*/,"").replace(/[^a-z0-9]/g,"");
+ if(!v)return;
+ var ok=stages[i].a.some(function(x){return x.replace(/[^a-z0-9]/g,"")===v});
+ if(!ok){
+  lives--;persist();hearts();
+  var c=$("qcard");c.classList.remove("shake");void c.offsetWidth;c.classList.add("shake");
+  if(lives<=0){$("msg").textContent="💔 Aakhri chance bhi gaya...";setTimeout(function(){out(false)},900);return}
+  $("msg").textContent=wrong[Math.floor(Math.random()*wrong.length)]+" ("+lives+" chance bache)";return}
+ var li=document.createElement("li");li.textContent="✔ "+stages[i].ev;$("ev").appendChild(li);
+ var line=stages[i].ok;i++;persist();
+ $("prog").style.width=(i/stages.length*100)+"%";
+ overlay(line,function(){if(i>=stages.length)suspense();else show()});
+};
+$("ans").onkeydown=function(e){if(e.key==="Enter")$("go").onclick()};
+$("hint").onclick=function(){var b=$("hint");if(b.dataset.on)return;b.dataset.on=1;b.textContent="Hint: "+stages[i].hint};
+function suspense(){
+ showOnly("sus");var L=["Saare evidence jod rahe hain... 🔗","Fingerprints match ho rahe hain... 🖐️","Suspect ki pehchaan ho gayi hai... 😳"],k=0;$("sus").innerHTML="";
+ (function nx(){if(k>=L.length){reveal(false);return}var p=document.createElement("p");p.textContent=L[k++];$("sus").appendChild(p);setTimeout(nx,1200)})();
+}
+function reveal(again){
+ st="done";persist();setStatus("qualified");
+ showOnly("reveal");$("code").textContent=code;window.scrollTo(0,0);if(!again)confetti();
+}
+function out(again){
+ st="out";persist();if(!again)setStatus("out");
+ showOnly("out");window.scrollTo(0,0);
+}
+function confetti(){
+ var e=["🍟","🥟","🍕","🎉","☕","🥤"];
+ for(var k=0;k<28;k++){(function(k){setTimeout(function(){var s=document.createElement("span");s.className="conf";s.textContent=e[k%e.length];s.style.left=Math.random()*92+"vw";document.body.appendChild(s);setTimeout(function(){s.remove()},3400)},k*90)})(k)}
+}
+/* ADMIN: open this page with #admin at the end of the link (works only on your hosted site with Firebase config) */
+function aload(){
+ fdb.collection("case015_entries").orderBy("created","desc").get().then(function(q){
+  var R=$("rows");R.innerHTML="";var t=0,qd=0,by={},csv="Name,Phone,Status,Result,Source\n";
+  var lab={qualified:"✅ Qualified",out:"❌ Chance khatam",playing:"⏳ Khel raha hai"};
+  q.forEach(function(d){var x=d.data();t++;if(x.status==="qualified")qd++;var sk=x.src||"direct";by[sk]=by[sk]||{r:0,q:0};by[sk].r++;if(x.status==="qualified")by[sk].q++;
+   var r=document.createElement("div");r.className="row";
+   var s=document.createElement("div");s.textContent=(x.name||"")+" · "+(x.phone||"")+" · "+(lab[x.status]||x.status)+(x.result?" · "+(x.result==="won"?"🏆 Pass jeeta":"🥤 Cold drink"):"");r.appendChild(s);
+   if(x.status==="qualified"){[["won","🏆 Pass jeeta"],["lost","🥤 Cold drink"]].forEach(function(o){var b=document.createElement("button");b.className="sm";b.textContent=o[1];b.onclick=function(){fdb.collection("case015_entries").doc(d.id).update({result:o[0]}).then(aload)};r.appendChild(b)})}
+   R.appendChild(r);csv+='"'+(x.name||"").replace(/"/g,'""')+'",'+(x.phone||"")+","+(x.status||"")+","+(x.result||"")+","+(x.src||"direct")+"\n"});
+  $("asum").textContent="Total: "+t+" · Qualified: "+qd;$("alist").className="";$("alogin").className="hide";window._csv=csv;
+  fdb.collection("case015_scans").get().then(function(sq){var sc={};sq.forEach(function(d){var k=d.data().src||"direct";sc[k]=(sc[k]||0)+1});var o="";Object.keys(by).concat(Object.keys(sc)).filter(function(v,i,a){return a.indexOf(v)===i}).forEach(function(k){o+=k+": "+(sc[k]||0)+" scans · "+(by[k]?by[k].r:0)+" registered · "+(by[k]?by[k].q:0)+" qualified\n"});$("asrc").textContent=o}).catch(function(){});
+ }).catch(function(e){$("amsg").textContent="Data nahi aa paya: "+(e&&e.code||"error")});
+}
+if(location.hash==="#admin"){
+ showOnly("admin");
+ $("al").onclick=function(){
+  if(!fbOk){$("amsg").textContent="Admin sirf aapki hosted site par chalta hai (Firebase config ke saath).";return}
+  fauth.signInWithEmailAndPassword($("ae").value.trim(),$("ap").value).then(aload).catch(function(e){$("amsg").textContent="Login fail: "+(e&&e.code||"error")});
+ };
+ $("aref").onclick=aload;
+ $("acopy").onclick=function(){try{navigator.clipboard.writeText(window._csv||"");$("amsg").textContent="CSV copy ho gaya ✔"}catch(e){$("amsg").textContent="Copy nahi hua"}};
+}
+</script>
+</body>
+</html>
