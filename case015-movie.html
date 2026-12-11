@@ -103,6 +103,14 @@ button.it{position:absolute;width:auto;background:none;padding:6px;font-size:30p
 #host{float:right;margin-left:8px}#host.no{animation:shake .5s}
 @keyframes br{50%{transform:translateY(2px)}}@keyframes bl{94%{transform:scaleY(.1)}}@keyframes yap{to{transform:scaleY(4)}}@keyframes wave{to{transform:rotate(55deg)}}@keyframes step{from{transform:rotate(-24deg)}to{transform:rotate(24deg)}}
 @keyframes z0{from{transform:scale(1)}to{transform:scale(1.14)}}@keyframes z1{from{transform:scale(1.15) translateX(4%)}to{transform:scale(1)}}@keyframes z2{from{transform:scale(1.5);opacity:0}}
+#play{position:fixed;inset:0;z-index:25;display:flex;flex-direction:column;color:#fff;background:linear-gradient(#0a1030,#3a1d12);padding:calc(env(safe-area-inset-top,0px) + 10px) 12px 16px;user-select:none}
+#play.s4{background:linear-gradient(#2a0808,#120404)}#hud{display:flex;justify-content:space-between;align-items:center}#hud button{width:auto;padding:6px 10px}
+#area{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;min-height:0}#cap{font:700 15px "Courier New",monospace;text-align:center;min-height:48px}
+#area #dk{width:100%;height:100%}.bub{background:#fff;color:#111;border-radius:20px;padding:14px;font-weight:700;text-align:center;min-height:56px}
+button.act{background:#d62d20;color:#fff;font-size:22px;border-radius:40px}button.act:disabled{opacity:.4}
+#ph2{width:250px;background:#111;border:6px solid #555;border-radius:30px;padding:16px;text-align:center}#kp{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+#road{position:relative;width:100%;height:340px;overflow:hidden;touch-action:none;border-bottom:40px solid #444}#me,#thief{position:absolute;bottom:0;left:10%;transition:bottom .25s}#me.up{bottom:120px}#thief{left:76%}#ob{position:absolute;bottom:0;left:100%;font-size:46px}#sc{position:absolute;top:8px;left:8px}
+#line{display:flex;width:100%;justify-content:space-around}button.sus2{width:24%;padding:4px 0;background:none;color:#fff;border:3px solid transparent}button.sus2 svg{max-width:100%;margin:auto}button.sus2.on{border-color:#f2c200}
 </style>
 </head>
 <body>
@@ -324,8 +332,8 @@ function V(){return ["k",[["✔",36,30,130,"sl"]],"","EVIDENCE MIL GAYA ✔"]}
 var CUT=[
 [V(),["w",[["📜",38,30,100,"sl"]],"PARCHI","‘Maine kuch nahi liya. Tikki-wale se pooch lo.’ Neeche hari chutney ka daag..."],["w",[["👨‍🍳",34,30,100,"fl"],["🔥",58,44,50,"fk"]],"INSPECTOR CHATPATA","{n}, bhaiya ne sab dekha hai. Chalo, sawaal karte hain."]],
 [V(),["w",[["👨‍🍳",36,30,100,"pu"],["💧",60,28,40,"st"]],"TIKKI-WALE BHAIYA","Maaf karna! Jacket maine batti jaane se PEHLE dekhi thi. Darr gaya tha..."],["n",[["🏃",-10,55,80,"wk"],["📱",44,34,80,"pu"]],"","Tabhi koi bhaaga! Aur uska phone zameen par gir gaya."]],
-[V(),["n",[["📱",38,28,110,"sl"]],"","Phone khul gaya. Aakhri photo: ek receipt. Aakhri message: ‘Kisi ko mat batana...’"]],
-[V(),["r",[["🧑",8,46,60,"fl"],["👧",30,46,60,"fl",".3s"],["🧔",52,46,60,"fl",".6s"],["👦",74,46,60,"fl",".9s"],["🚪",40,12,60,"fk"]],"INSPECTOR CHATPATA","Receipt par chaar naam: Bunty, Chintu, Pinky, Aman. Darwaza band karo!"]],
+[V(),["n",[["📱",38,28,110,"sl"]],"","Phone khul gaya! Location on hai... chor abhi bhaag raha hai. PEECHA KARO!"]],
+[V(),["r",[["🧑",8,46,60,"fl"],["👧",30,46,60,"fl",".3s"],["🧔",52,46,60,"fl",".6s"],["👦",74,46,60,"fl",".9s"],["🚪",40,12,60,"fk"]],"INSPECTOR CHATPATA","Bhaagte chor ki receipt giri. Us par chaar naam hain. Darwaza band karo!"]],
 [V(),["r",[["😭",36,28,110,"fl"]],"CHINTU","Wo momo bahut garam tha... mujhse raha nahi gaya! Maaf kar do!"],["n",[["🕴️",38,28,90,"fl"]],"INSPECTOR CHATPATA","Case solve. Par ruko... ek aakhri parchi baaki hai."],["g",[["📜",24,30,80,"pu"],["🖐️",56,36,80,"fk"]],"","Parchi par ek fingerprint mila. Chintu ka nahi... kisi aur ka."],["g",[["🔦",40,6,70,"sw"],["🕵️",40,38,100,"pu"]],"INSPECTOR CHATPATA","Detective {n}... aapne bhi toh us raat plate se ek fry uthai thi, hai na? 😏"],["r",[["🍟",34,28,120,"sl"]],"","SAARE SABOOT AAPKI TARAF ISHARA KAR RAHE HAIN...","big"]]
 ];
 var pb=null,pi=0,ptm=null,ptype=null,pdone=null,typing=false;
@@ -405,6 +413,66 @@ if(location.hash==="#admin"){
  };
  $("aref").onclick=aload;
  $("acopy").onclick=function(){try{navigator.clipboard.writeText(window._csv||"");$("amsg").textContent="CSV copy ho gaya ✔"}catch(e){$("amsg").textContent="Copy nahi hua"}};
+}
+
+var tmr=null,won=false;
+C[3].t="PEECHA";C[3].sc="🏃💨";C[3].ev="🧾 Chor ki giri hui receipt";C[3].hint="Cheez jab aapke paas pahunchne wali ho, tab tap karo.";
+function el(h,p){var d=document.createElement("div");d.innerHTML=h;var n=d.firstChild;(p||$("area")).appendChild(n);return n}
+function say(t){$("cap").textContent=fmt(t)}
+function draw(){
+ clearInterval(tmr);won=false;var P=$("play")||el("<div id='play'></div>",document.body);P.className="s"+i;
+ P.innerHTML="<div id='hud'><span id='hp'></span><span id='inv'></span><button id='hb'>💡</button></div><div id='area'></div><div id='cap'></div>";
+ hp();$("inv").textContent=C.slice(0,i).map(function(c){return c.ev.split(" ")[0]}).join(" ");
+ $("hb").onclick=function(){say("💡 "+C[i].hint)};[gTorch,gLie,gPhone,gChase,gCourt][i]();
+}
+function hp(){$("hp").textContent="❤️".repeat(lives)}
+function bad(m){
+ lives--;persist();hp();beep(90,.5);var a=$("area");a.classList.remove("shake");void a.offsetWidth;a.classList.add("shake");
+ try{navigator.vibrate&&navigator.vibrate(150)}catch(e){}
+ if(lives<=0){clearInterval(tmr);$("play").className="hide";out(false)}else say(m)
+}
+function good(){
+ if(won)return;won=true;clearInterval(tmr);beep(700,.4);var k=i;i++;persist();
+ setTimeout(function(){$("play").className="hide";play(CUT[k],function(){$("cine").className="hide";if(i>=C.length)reveal(false);else show()},false)},600);
+}
+function gTorch(){
+ say("Ungli ghumao, torch chalegi. 3 saboot uthao!");var got=0,d=el("<div id='dk'><div id='lt'></div></div>");
+ [["👣",1,8,12],["🟢",1,74,30],["📜",1,16,80],["🥄",0,68,74],["🧦",0,44,44],["🐈",0,70,6]].forEach(function(x){
+  var e=el("<button class='it' style='left:"+x[2]+"%;top:"+x[3]+"%'>"+x[0]+"</button>",d);
+  e.onclick=function(){if(!x[1]){beep(150);say(x[0]==="🐈"?"Billi: Meow. (Matlab: mera vakil aane do.)":"Kachra hai, detective. Saboot nahi.");return}e.remove();beep(600);say("Saboot "+(++got)+"/3 jeb mein!");if(got===3)good()}});
+ d.onpointermove=d.onpointerdown=function(v){var r=d.getBoundingClientRect();d.style.setProperty("--x",v.clientX-r.left+"px");d.style.setProperty("--y",v.clientY-r.top+"px")};
+}
+function gLie(){
+ say("Bhaiya bol rahe hain. Jhooth sunte hi PAKDA dabao!");
+ var L=["Main tikki sek raha tha...","Achanak ghup andhera ho gaya...","Chappal ki chap-chap sunai di...","Andhere mein saaf dikha, jacket LAAL thi!","Roshni aayi, plate khaali!"],k=0;
+ var b=el("<div class='bub'></div>");el("<div>"+toon(CH["👨‍🍳"],260)+"</div>");var x=el("<button class='act'>✋ PAKDA!</button>");
+ function nx(){b.textContent=L[k%5];beep(210,.1);k++}nx();tmr=setInterval(nx,2600);
+ x.onclick=function(){if((k-1)%5===3){b.textContent="Hain?! Pakda gaya...";good()}else bad("Ye toh sach ho sakta hai! Dhyan se suno.")};
+}
+function gPhone(){
+ say("Chor ka phone! Keypad se lock kholo.");var v="";
+ var p=el("<div id='ph2'><p>📩 PIN bhool gaya? Jis time batti gayi, usme 8 minute jod.</p><h2 id='pin'>_ _ _ _</h2><div id='kp'></div></div>");
+ [1,2,3,4,5,6,7,8,9,0].forEach(function(n){var k=el("<button>"+n+"</button>",$("kp"));k.onclick=function(){if(won||v.length>3)return;v+=n;beep(300+n*60,.1);$("pin").textContent=(v+"___").slice(0,4).split("").join(" ");
+  if(v.length===4){if(v==="1155"){$("pin").textContent="🔓";good()}else{v="";$("pin").textContent="_ _ _ _";bad("Phone bola: Galat PIN, bhai.")}}}});
+}
+function gChase(){
+ say("Chor bhaag raha hai! Screen tap karke koodo. 6 rukawat paar karo.");
+ var a=$("area"),w=el("<div id='road'><div id='me' class='wk'>"+toon(CH["🕵️"],110)+"</div><div id='thief' class='wk'>"+toon(CH["🏃"],80)+"</div><div id='ob'></div><b id='sc'>0 / 6</b></div>");
+ var x=100,n=0,air=0,go=0,O=["🐄","🛺","🪣","🐕"];$("ob").textContent=O[0];
+ w.onpointerdown=function(){go=1;if(air<=0){air=24;beep(500,.15);$("me").className="wk up"}};
+ tmr=setInterval(function(){if(!go)return;if(air>0&&--air===0)$("me").className="wk";x-=1.6+n*.1;
+  if(x<28&&x>8&&air===0){x=100;n=0;beep(90,.4);say("Dhadaam! "+$("ob").textContent+" se takra gaye. Phir se!")}
+  if(x<-12){x=100;n++;$("ob").textContent=O[n%4];say("Shabaash! Aur tez!")}
+  $("ob").style.left=x+"%";$("sc").textContent=n+" / 6";if(n>=6)good()},30);
+}
+function gCourt(){
+ say("Har suspect ko tap karke suno. Sirf EK sach bol raha hai.");var sel="";
+ var b=el("<div class='bub'>⚖️ Aakhri momo kisne khaya?</div>"),r=el("<div id='line'></div>");
+ var x=el("<button class='act' disabled>🫵 ISI NE KHAYA!</button>");
+ [["Bunty","🧑","Aman ne khaya."],["Chintu","👦","Maine nahi khaya."],["Pinky","👧","Bunty jhooth bol raha hai."],["Aman","🧔","Pinky ne khaya."]].forEach(function(q){
+  var c=el("<button class='sus2'>"+toon(CH[q[1]],130)+q[0]+"</button>",r);
+  c.onclick=function(){sel=q[0];b.textContent=q[0]+": “"+q[2]+"”";beep(300,.2);x.disabled=false;[].forEach.call(r.children,function(z){z.classList.toggle("on",z===c)})}});
+ x.onclick=function(){if(sel==="Chintu")good();else bad(sel+": Main? Kasam momo ki, nahi!")};
 }
 
 </script>
